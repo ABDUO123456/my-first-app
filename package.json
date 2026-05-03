@@ -1,0 +1,51 @@
+{
+  "name": "patisserie-system",
+  "version": "3.0.0",
+  "description": "نظام إدارة باتيسري — Electron + SQLite + Telegram Bot",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "electron server/index.js",
+    "postinstall": "electron-rebuild -f -w better-sqlite3",
+    "rebuild:native": "electron-rebuild -f -w better-sqlite3",
+    "build:desktop": "electron-builder --win --x64"
+  },
+  "build": {
+    "appId": "com.patisserie.system",
+    "productName": "Patisserie",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "server/**/*",
+      "data/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.7.2",
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.0.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.0",
+    "telegraf": "^4.16.3"
+  }
+}
+
